@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VVO Trainingsbank</title>
+<meta name="description" content="De trainingen van VVO JO11-4 en JO9-4, met veldtekening per blok.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080e1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trainingsbank">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+<style>
+/* Designsysteem VVO Trainingen. Avond is de standaard, Dag voor licht en print.
+   Eén kolom: vaste kopregel, scrollend blad, vaste tabbalk onderaan. */
+:root{
+  --bg-page:#080e1a; --bg-card:#11192c; --bg-chip:#141c31; --bg-tile:#162039;
+  --border-card:#1f2844; --step-outline:#11192c;
+  --ink:#fefefe; --ink-soft:#d7dbe6; --ink-muted:#a8b0c3;
+  --gold:#e1b240; --gold-text:#e1b240; --on-gold:#080e1a;
+  --kw-green:#3cb95b; --kw-orange:#f1992d; --kw-red:#f26b6e; --kw-blue:#7fb2fe;
+  --pitch-frame:#080e1a;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:40px; --space-7:56px;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:14px; --radius-pill:999px;
+  --font-sans:Inter,"Helvetica Neue",Arial,system-ui,sans-serif;
+  --pad:var(--space-5);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg-page:#ffffff; --bg-card:#f1f3f7; --bg-chip:#e8ecf3; --bg-tile:#162039;
+  --border-card:#cfd5e0; --step-outline:#cfd5e0;
+  --ink:#0a1222; --ink-soft:#2b3445; --ink-muted:#525c70;
+  --gold-text:#8a6208;
+  --kw-green:#1d7a35; --kw-orange:#a3560a; --kw-red:#c0262b; --kw-blue:#1d5fc4;
+  color-scheme:light}}
+:root[data-theme="light"]{
+  --bg-page:#ffffff; --bg-card:#f1f3f7; --bg-chip:#e8ecf3; --bg-tile:#162039;
+  --border-card:#cfd5e0; --step-outline:#cfd5e0;
+  --ink:#0a1222; --ink-soft:#2b3445; --ink-muted:#525c70;
+  --gold-text:#8a6208;
+  --kw-green:#1d7a35; --kw-orange:#a3560a; --kw-red:#c0262b; --kw-blue:#1d5fc4;
+  color-scheme:light}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-page);color:var(--ink-soft);font-family:var(--font-sans);
+  font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:12;background:var(--bg-page)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (min-width:560px){:root{--pad:var(--space-6)}}
+.inset{padding-left:max(var(--pad),env(safe-area-inset-left,0px));
+  padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+
+/* Kopregel */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg-page)}
+.vvo-header{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:var(--space-3);
+  padding-block:var(--space-4) var(--space-3)}
+.vvo-header__tile{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--bg-tile);
+  display:grid;place-items:center;flex:none}
+.vvo-header__tile svg{width:18px;height:18px}
+.vvo-header__label{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-muted);flex:1 1 auto;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.teams{margin-left:auto;display:flex;gap:var(--space-2);flex:none}
+.teams button{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 12px;border-radius:var(--radius-pill);background:var(--bg-chip);color:var(--ink-muted)}
+.teams button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold)}
+
+main{max-width:640px;margin:0 auto;padding-block:var(--space-4) 104px}
+
+/* Tabbalk: geen iconen, alleen woorden */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--bg-card);
+  border-top:1px solid var(--border-card);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nin{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nin button{position:relative;padding:14px 4px 13px;font-size:12px;line-height:16px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
+.nin button[aria-current="page"]{color:var(--ink)}
+.nin button[aria-current="page"]::before{content:"";position:absolute;inset:0 auto auto 50%;
+  transform:translateX(-50%);width:28px;height:3px;border-radius:var(--radius-pill);background:var(--gold)}
+
+/* Titelblok */
+.vvo-eyebrow{font-size:13px;line-height:16px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold-text);margin:0 0 var(--space-3)}
+.vvo-title{font-size:clamp(32px,10vw,56px);line-height:.95;font-weight:900;letter-spacing:-.01em;
+  text-transform:uppercase;color:var(--ink);margin:0;text-wrap:balance;overflow-wrap:break-word}
+.vvo-title--lg{font-size:clamp(28px,7vw,40px)}
+.vvo-rule{width:72px;height:4px;border-radius:var(--radius-pill);background:var(--gold);
+  margin:var(--space-5) 0 var(--space-4);border:0}
+.vvo-lead{font-size:20px;line-height:27px;font-weight:600;color:var(--ink-soft);margin:0;
+  max-width:34em;text-wrap:pretty}
+
+/* Chips */
+.vvo-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-5)}
+.vvo-chip{display:inline-flex;align-items:center;height:34px;padding:0 var(--space-4);
+  border-radius:var(--radius-pill);background:var(--bg-chip);color:var(--ink);
+  font-size:14px;line-height:18px;font-weight:700;white-space:nowrap}
+.vvo-chip--nu{background:var(--gold);color:var(--on-gold)}
+
+/* Secties */
+.vvo-section{margin-top:var(--space-5)}
+.vvo-section ul{margin:0;padding-left:20px}
+.vvo-section li{font-size:16px;line-height:24px;color:var(--ink-soft);margin:0 0 var(--space-2)}
+.vvo-section li::marker{color:var(--gold)}
+.vvo-section li:last-child{margin-bottom:0}
+.vvo-section b{color:var(--ink);font-weight:700}
+.vvo-section p{margin:0;color:var(--ink-soft)}
+
+/* Nummerschijf en rijen */
+.vvo-num{width:48px;height:48px;border-radius:var(--radius-pill);background:var(--gold);
+  color:var(--on-gold);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;
+  font-variant-numeric:tabular-nums}
+.vvo-steps{display:grid;gap:var(--space-3);margin-top:var(--space-6)}
+.vvo-step{display:flex;width:100%;text-align:left;align-items:center;gap:var(--space-5);
+  background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--step-outline);
+  border-radius:var(--radius-lg);padding:var(--space-5)}
+.vvo-step:active{box-shadow:inset 0 0 0 1px var(--gold)}
+.vvo-step__body{flex:1;min-width:0}
+.vvo-step__title{font-size:20px;line-height:24px;font-weight:800;color:var(--ink);margin:0 0 var(--space-1)}
+.vvo-step__sub{font-size:14px;line-height:20px;color:var(--ink-muted);margin:0}
+.vvo-step__min{font-size:18px;line-height:22px;font-weight:800;color:var(--gold-text);flex:none;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.vvo-step__min--soort{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.vvo-footnote{font-size:14px;line-height:20px;color:var(--ink-muted);margin:var(--space-3) 0 0}
+
+/* Infokaarten */
+.vvo-info-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-6)}
+.vvo-info{border:1px solid var(--border-card);border-radius:var(--radius-lg);padding:var(--space-5)}
+.vvo-info p{margin:0;font-size:16px;line-height:24px;color:var(--ink-soft)}
+@media (max-width:480px){.vvo-info-row{grid-template-columns:1fr}
+  .vvo-step{padding:var(--space-4);gap:var(--space-3)}
+  .vvo-num{width:36px;height:36px;font-size:16px}
+  .vvo-step__title{font-size:18px;line-height:22px}
+  .vvo-step__min{font-size:15px}}
+
+/* Veldtekening */
+.vvo-pitch{display:block;width:100%;height:auto;margin:0 0 var(--space-5);
+  background:var(--pitch-frame);border-radius:var(--radius-lg);padding:var(--space-3)}
+.vvo-pitch svg{display:block;width:100%;height:auto}
+
+/* Zoeken en filters */
+input[type=search]{width:100%;height:46px;background:var(--bg-chip);border:0;
+  border-radius:var(--radius-pill);padding:0 var(--space-5);font:inherit;font-weight:600;
+  color:var(--ink);margin-top:var(--space-4)}
+input[type=search]::placeholder{color:var(--ink-muted);font-weight:400}
+.filters{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-3)}
+.filters button{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--bg-chip);color:var(--ink-muted);border-radius:var(--radius-pill);padding:7px 14px}
+.filters button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold)}
+.telling{font-size:14px;line-height:20px;color:var(--ink-muted);margin:var(--space-4) 0 0}
+
+/* Legenda */
+.legenda{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin-top:var(--space-3);
+  font-size:14px;line-height:20px;color:var(--ink-muted)}
+.legenda span{display:flex;align-items:center;gap:7px}
+.bol{width:14px;height:14px;border-radius:var(--radius-pill);flex:none}
+.driehoek{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;
+  border-bottom:12px solid var(--kw-orange);flex:none}
+
+.terug{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:var(--space-4)}
+.acties{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-6)}
+.acties button,.acties a{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--bg-chip);color:var(--ink);border-radius:var(--radius-pill);padding:12px 20px;
+  text-decoration:none;display:inline-block}
+.acties button.aan{background:var(--gold);color:var(--on-gold)}
+.leeg{color:var(--ink-muted);padding:var(--space-7) 0;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--gold);color:var(--on-gold);
+  padding:10px 18px;border-radius:var(--radius-pill);font-size:14px;font-weight:700;z-index:20}
+textarea{width:100%;min-height:120px;font:inherit;background:var(--bg-card);color:var(--ink-soft);
+  border:1px solid var(--border-card);border-radius:var(--radius-md);padding:var(--space-4);
+  margin-top:var(--space-3)}
+</style>
+
+<header class="inset">
+  <div class="vvo-header">
+    <span class="vvo-header__tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9.2h8.4v5.6H3a2.8 2.8 0 0 1 0-5.6z" fill="#e1b240"/>
+        <circle cx="15.4" cy="12" r="5.1" fill="#e1b240"/>
+        <circle cx="15.4" cy="12" r="1.8" fill="#162039"/>
+      </svg>
+    </span>
+    <span class="vvo-header__label" id="kopregel">VVO &middot; Trainingsbank</span>
+    <span class="teams" id="teams" role="group" aria-label="Team kiezen"></span>
+  </div>
+</header>
+
+<main class="inset" id="main"><p class="leeg">Laden...</p></main>
+
+<nav><div class="nin inset" id="nav"></div></nav>
+
+<script>
+"use strict";
+const TEAMS = ["JO11-4", "JO9-4"];
+const SOORTEN = {"warming-up":"Warming-up","conditie":"Conditie","dribbel":"Dribbel",
+  "positiespel":"Positiespel","duel":"Duel","afwerken":"Afwerken","partij":"Partij",
+  "vaardigheid":"Vaardigheid","spelvorm":"Spelvorm","fun":"Fun challenge"};
+const MND = ["januari","februari","maart","april","mei","juni","juli","augustus","september",
+  "oktober","november","december"];
+const DAGEN = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
+const TABS = [["week","Week"],["trainingen","Trainingen"],["oefeningen","Oefeningen"],
+  ["selectie","Selectie"]];
+
+const state = {team:TEAMS[0], tab:"week", stack:[], trainings:[], items:{},
+  zoek:"", izoek:"", soort:"", geladen:false, fout:"", traag:false, sel:[]};
+
+function laadSel(){ try{ state.sel = JSON.parse(localStorage.getItem("vvo.sel")||"[]"); }catch(e){ state.sel=[]; } }
+function bewaarSel(){ try{ localStorage.setItem("vvo.sel", JSON.stringify(state.sel)); }catch(e){} }
+function laadTeam(){ try{ const t=localStorage.getItem("vvo.team"); if(TEAMS.includes(t)) state.team=t; }catch(e){} }
+function bewaarTeam(){ try{ localStorage.setItem("vvo.team", state.team); }catch(e){} }
+
+function maandagVan(d){ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  x.setDate(x.getDate()-((x.getDay()+6)%7)); return iso(x); }
+function iso(x){ return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); }
+function leesDatum(s){ const p=String(s).split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+function datumTekst(s){ if(!s) return ""; const d=leesDatum(s);
+  return DAGEN[d.getDay()]+" "+d.getDate()+" "+MND[d.getMonth()]; }
+
+function el(tag, cls, tekst){ const n=document.createElement(tag); if(cls) n.className=cls;
+  if(tekst!=null) n.textContent=tekst; return n; }
+function veilig(svg){ return typeof svg==="string" && /^\s*<svg[\s>]/.test(svg)
+  && !/<\s*(script|foreignObject|iframe|object|embed|use|image)\b/i.test(svg) && !/\son\w+\s*=/i.test(svg); }
+function toast(t){ const n=el("div","toast",t); document.body.appendChild(n); setTimeout(()=>n.remove(),2200); }
+function zinnen(t){ return String(t||"").split(/(?<=\.)\s+/).map(s=>s.trim()).filter(Boolean); }
+
+function teamTrainingen(){ return state.trainings.filter(t=>t.team===state.team); }
+function teamItems(){ return Object.values(state.items)
+  .filter(i=>!Array.isArray(i.teams)||i.teams.includes(state.team)); }
+function zoekTekst(t){ return [t.thema,t.doel,t.coach,t.zaterdag,t.fase,t.nummer,"week "+t.week,
+  (t.blokken||[]).map(b=>b.naam+" "+(b.tekst||"")).join(" ")].filter(Boolean).join(" ").toLowerCase(); }
+
+function ga(tab){ state.stack=[]; state.tab=tab;
+  if(location.hash.slice(1)!==tab) history.replaceState(null,"","#"+tab); render(); }
+function duw(v){ state.stack.push(v); render(); window.scrollTo(0,0); }
+function terug(){ state.stack.pop(); render(); window.scrollTo(0,0); }
+
+function kopregel(extra){
+  document.getElementById("kopregel").textContent = "VVO " + state.team + (extra ? " · " + extra : "");
+}
+function navBouw(){
+  const n=document.getElementById("nav"); n.textContent="";
+  for(const [id,label] of TABS){
+    const b=el("button",null,label);
+    if(state.tab===id && !state.stack.length) b.setAttribute("aria-current","page");
+    b.onclick=()=>ga(id); n.appendChild(b);
+  }
+}
+function teamsBouw(){
+  const c=document.getElementById("teams"); c.textContent="";
+  for(const t of TEAMS){
+    const b=el("button",null,t); b.setAttribute("aria-pressed",String(state.team===t));
+    b.onclick=()=>{ state.team=t; bewaarTeam(); state.stack=[]; render(); };
+    c.appendChild(b);
+  }
+}
+
+function titelBlok(ouder, eyebrow, titel, lead, chips, klein){
+  ouder.appendChild(el("p","vvo-eyebrow",eyebrow));
+  ouder.appendChild(el("h1", klein?"vvo-title vvo-title--lg":"vvo-title", titel));
+  ouder.appendChild(el("hr","vvo-rule"));
+  if(lead) ouder.appendChild(el("p","vvo-lead",lead));
+  if(chips && chips.length){
+    const c=el("div","vvo-chips");
+    for(const x of chips){ if(x && x.tekst) { const s=el("span", x.nu?"vvo-chip vvo-chip--nu":"vvo-chip", x.tekst); c.appendChild(s); } }
+    ouder.appendChild(c);
+  }
+}
+function sectie(ouder, label, regels){
+  const lijst=(Array.isArray(regels)?regels:[regels]).filter(Boolean);
+  if(!lijst.length) return;
+  const s=el("div","vvo-section");
+  s.appendChild(el("p","vvo-eyebrow",label));
+  const ul=document.createElement("ul");
+  for(const r of lijst){
+    const li=document.createElement("li");
+    if(typeof r==="string"){ li.textContent=r; }
+    else { li.appendChild(el("b",null,r.kop+": ")); li.appendChild(document.createTextNode(r.tekst)); }
+    ul.appendChild(li);
+  }
+  s.appendChild(ul); ouder.appendChild(s);
+}
+function infoKaart(label, tekst){
+  const d=el("div","vvo-info");
+  d.appendChild(el("p","vvo-eyebrow",label));
+  d.appendChild(el("p",null,tekst));
+  return d;
+}
+
+function trainingRij(t){
+  const b=el("button","vvo-step");
+  b.appendChild(el("span","vvo-num", String(t.week)));
+  const body=el("div","vvo-step__body");
+  body.appendChild(el("p","vvo-step__title",t.thema));
+  const bij=[];
+  if(t.datum) bij.push(datumTekst(t.datum));
+  else if(t.status==="overgeslagen") bij.push("niet getraind");
+  else if(t.status==="variant") bij.push("variant op dezelfde week");
+  if(t.nummer) bij.push(t.nummer);
+  if(t.weekstart===maandagVan(new Date())&&!t.status) bij.push("deze week");
+  body.appendChild(el("p","vvo-step__sub",bij.join(" · ")));
+  b.appendChild(body);
+  b.appendChild(el("span","vvo-step__min", t.duur+"′"));
+  b.onclick=()=>duw({v:"training",id:t.id});
+  return b;
+}
+function itemRij(i){
+  const b=el("button","vvo-step");
+  const body=el("div","vvo-step__body");
+  body.appendChild(el("p","vvo-step__title",i.naam));
+  const n=(i.gebruikt||[]).length;
+  body.appendChild(el("p","vvo-step__sub",
+    (state.sel.includes(i.slug)?"in selectie · ":"")+(n===1?"1 training":n+" trainingen")));
+  b.appendChild(body);
+  b.appendChild(el("span","vvo-step__min vvo-step__min--soort", SOORTEN[i.soort]||i.soort));
+  b.onclick=()=>duw({v:"item",id:i.slug});
+  return b;
+}
+
+function vWeek(m){
+  kopregel();
+  const nu=maandagVan(new Date());
+  const lijst=teamTrainingen();
+  if(!lijst.length){ m.appendChild(leegTeam()); return; }
+  if(!lijst.some(t=>t.weekstart)){
+    titelBlok(m,"Deze week","Kalender ontbreekt",
+      "Voor "+state.team+" staan nog geen datums, dus welke week vandaag is kan ik niet bepalen.",
+      [{tekst:lijst.length+" trainingen klaar"}], true);
+    return;
+  }
+  const dit=lijst.filter(t=>t.weekstart===nu&&!t.status);
+  if(!dit.length){
+    titelBlok(m,"Deze week","Geen training",
+      "Deze week staat er voor "+state.team+" niets in het schema.", null, true);
+  } else {
+    for(const t of dit) m.appendChild(trainingBlad(t,true));
+  }
+  const later=lijst.filter(t=>t.weekstart&&t.weekstart>nu&&!t.status)
+    .sort((a,b)=>a.weekstart<b.weekstart?-1:1);
+  if(later.length){
+    const s=el("div","vvo-section");
+    s.appendChild(el("p","vvo-eyebrow","Hierna"));
+    m.appendChild(s);
+    const st=el("div","vvo-steps");
+    for(const t of later.slice(0,3)) st.appendChild(trainingRij(t));
+    m.appendChild(st);
+  }
+}
+function leegTeam(){
+  const d=el("div","leeg");
+  d.appendChild(el("p",null,"Nog geen trainingen voor "+state.team+"."));
+  return d;
+}
+function vTrainingen(m){
+  kopregel();
+  const lijst=teamTrainingen();
+  titelBlok(m,"Archief","Trainingen",null,
+    [{tekst:lijst.length+" in de bank"}], true);
+  if(!lijst.length){ m.appendChild(leegTeam()); return; }
+  const z=document.createElement("input");
+  z.type="search"; z.id="zoek-trainingen"; z.placeholder="Zoek op thema, doel of oefening";
+  z.value=state.zoek; z.oninput=()=>{ state.zoek=z.value; vul(); };
+  m.appendChild(z);
+  const telling=el("p","telling"); m.appendChild(telling);
+  const houder=el("div","vvo-steps"); m.appendChild(houder);
+  function vul(){
+    houder.textContent="";
+    const q=state.zoek.trim().toLowerCase();
+    const res=lijst.filter(t=>!q||zoekTekst(t).includes(q))
+      .sort((a,b)=>(b.week-a.week)||(a.nummer<b.nummer?1:-1));
+    telling.textContent=res.length===1?"1 training":res.length+" trainingen";
+    for(const t of res) houder.appendChild(trainingRij(t));
+    if(!res.length) houder.appendChild(el("p","leeg","Niets gevonden."));
+  }
+  vul();
+}
+function vOefeningen(m){
+  kopregel();
+  const lijst=teamItems();
+  titelBlok(m,"Oefenvormen","Oefeningen",null,[{tekst:lijst.length+" vormen"}], true);
+  if(!lijst.length){ m.appendChild(leegTeam()); return; }
+  const z=document.createElement("input");
+  z.type="search"; z.id="zoek-oefeningen"; z.placeholder="Zoek op naam of opzet";
+  z.value=state.izoek; z.oninput=()=>{ state.izoek=z.value; vul(); };
+  m.appendChild(z);
+  const f=el("div","filters");
+  for(const s of [""].concat([...new Set(lijst.map(i=>i.soort))])){
+    const b=el("button",null,s?(SOORTEN[s]||s):"Alles");
+    b.setAttribute("aria-pressed",String(state.soort===s));
+    b.onclick=()=>{ state.soort=s; render(); };
+    f.appendChild(b);
+  }
+  m.appendChild(f);
+  const houder=el("div","vvo-steps"); m.appendChild(houder);
+  function vul(){
+    houder.textContent="";
+    const q=state.izoek.trim().toLowerCase();
+    const res=lijst.filter(i=>!state.soort||i.soort===state.soort)
+      .filter(i=>!q||(i.naam+" "+i.basis+" "+(i.trainer||"")+" "+(i.motor||"")).toLowerCase().includes(q))
+      .sort((a,b)=>a.naam.localeCompare(b.naam,"nl"));
+    for(const i of res) houder.appendChild(itemRij(i));
+    if(!res.length) houder.appendChild(el("p","leeg","Niets gevonden."));
+  }
+  vul();
+}
+function vSelectie(m){
+  kopregel();
+  const gekozen=state.sel.map(s=>state.items[s]).filter(Boolean);
+  titelBlok(m,"Hergebruiken","Mijn selectie",
+    "Oefeningen die je wilt bewaren. Deze lijst staat alleen op dit toestel.",
+    gekozen.length?[{tekst:gekozen.length+" gekozen"}]:null, true);
+  if(!gekozen.length){
+    m.appendChild(el("p","leeg","Open een oefening en tik op Bewaren."));
+    return;
+  }
+  const st=el("div","vvo-steps");
+  for(const i of gekozen) st.appendChild(itemRij(i));
+  m.appendChild(st);
+  const a=el("div","acties");
+  const k=el("button",null,"Kopieer de lijst");
+  k.onclick=()=>{
+    const tekst="Maak een training met deze oefeningen:\n"+gekozen.map(i=>"- "+i.naam).join("\n");
+    try{ navigator.clipboard.writeText(tekst).then(()=>toast("Gekopieerd"),()=>valTerug(tekst)); }
+    catch(e){ valTerug(tekst); }
+  };
+  const w=el("button",null,"Wis de selectie");
+  w.onclick=()=>{ state.sel=[]; bewaarSel(); render(); };
+  a.appendChild(k); a.appendChild(w); m.appendChild(a);
+  function valTerug(tekst){
+    const t=document.createElement("textarea"); t.id="kopie"; t.value=tekst; t.readOnly=true;
+    m.appendChild(t); t.select();
+  }
+}
+
+function trainingBlad(t, kort){
+  const wrap=el("div");
+  const dag=t.dag==="donderdag"?"Donderdag":"Dinsdag";
+  const eyebrow=["week "+t.week, t.nummer, t.datum?datumTekst(t.datum):dag.toLowerCase()]
+    .filter(Boolean).join(" · ");
+  const chips=[{tekst:t.duur+" min"},{tekst:t.fase}];
+  if(t.weekstart===maandagVan(new Date())&&!t.status) chips.unshift({tekst:"Deze week",nu:true});
+  if(t.voor) chips.push({tekst:t.voor});
+  titelBlok(wrap, kort?"Training van deze week":eyebrow, t.thema, t.doel, chips.slice(0,4));
+  if(kort) wrap.appendChild(el("p","vvo-footnote",eyebrow));
+
+  const st=el("div","vvo-steps");
+  (t.blokken||[]).forEach((b,n)=>{
+    const r=el("button","vvo-step");
+    r.appendChild(el("span","vvo-num",String(n+1)));
+    const body=el("div","vvo-step__body");
+    body.appendChild(el("p","vvo-step__title",b.naam));
+    const sub=b.tekst?zinnen(b.tekst)[0]:((state.items[b.item]||{}).basis||"");
+    body.appendChild(el("p","vvo-step__sub",zinnen(sub)[0]||""));
+    r.appendChild(body);
+    r.appendChild(el("span","vvo-step__min", b.min+"′"));
+    r.onclick=()=>duw({v:"item",id:b.item,blok:b,nr:n+1,van:(t.blokken||[]).length,team:t.team});
+    st.appendChild(r);
+  });
+  wrap.appendChild(st);
+  const totaal=(t.blokken||[]).reduce((s,b)=>s+(b.min||0),0);
+  wrap.appendChild(el("p","vvo-footnote",
+    "Samen "+totaal+" minuten, inclusief uitleg, wisselen en drinken. Tik op een blok voor de veldtekening."));
+
+  if(!kort){
+    sectie(wrap,"Coachtaal",t.coach);
+    sectie(wrap,"Differentiatie",t.differentiatie);
+    sectie(wrap,"Trainersgedrag",t.trainersgedrag);
+    if(t.notitie) sectie(wrap,"Let op",t.notitie);
+    const ir=el("div","vvo-info-row");
+    ir.appendChild(infoKaart("Zaterdag observeren", t.zaterdag));
+    ir.appendChild(infoKaart("Vaste afspraak", t.afspraak
+      || "Geen voortdurende commando's tijdens de actie. Laat de speler beslissen."));
+    wrap.appendChild(ir);
+    if(t.bron) wrap.appendChild(el("p","vvo-footnote","Bron: "+t.bron+"."));
+  }
+  const a=el("div","acties");
+  if(kort){ const o=el("button",null,"Hele blad"); o.onclick=()=>duw({v:"training",id:t.id}); a.appendChild(o); }
+  if(t.paginaUrl&&/^https:\/\//.test(t.paginaUrl)){
+    const link=document.createElement("a"); link.href=t.paginaUrl; link.target="_blank";
+    link.rel="noopener"; link.textContent="Weekpagina"; a.appendChild(link);
+  }
+  if(a.childNodes.length) wrap.appendChild(a);
+  return wrap;
+}
+
+function vTraining(m, id){
+  const t=state.trainings.find(x=>x.id===id);
+  const b=el("button","terug","‹ terug"); b.onclick=terug; m.appendChild(b);
+  if(!t){ m.appendChild(el("p","leeg","Deze training staat er niet meer in.")); return; }
+  kopregel(t.dag==="donderdag"?"Donderdag":"Dinsdag");
+  m.appendChild(trainingBlad(t,false));
+}
+
+function vItem(m, top){
+  const i=state.items[top.id];
+  const b=el("button","terug","‹ terug"); b.onclick=terug; m.appendChild(b);
+  if(!i){ m.appendChild(el("p","leeg","Deze oefening staat er niet meer in.")); return; }
+  kopregel(top.nr ? "Blok "+top.nr+"/"+top.van : (SOORTEN[i.soort]||i.soort));
+  if(veilig(i.svg)){
+    const f=el("div","vvo-pitch"); f.innerHTML=i.svg; m.appendChild(f);
+  }
+  const chips=[];
+  if(top.blok) chips.push({tekst:top.blok.min+" min"});
+  chips.push({tekst:SOORTEN[i.soort]||i.soort});
+  const opzetTekst = top.blok && top.blok.tekst ? top.blok.tekst : i.basis;
+  const coach = zinnen(i.trainer);
+  titelBlok(m,(top.blok?"Blok "+top.nr:"Oefenvorm"), i.naam,
+    coach.length?coach[0]:zinnen(opzetTekst)[0], chips.slice(0,4));
+
+  sectie(m,"Zo werkt het", zinnen(opzetTekst));
+  const spelers=[];
+  if(i.s9) spelers.push({kop:"9 spelers",tekst:i.s9});
+  if(i.s10) spelers.push({kop:"10 spelers",tekst:i.s10});
+  if(i.s11) spelers.push({kop:"11 spelers",tekst:i.s11});
+  sectie(m,"Spelers en variatie", spelers);
+  sectie(m,"Coachen", coach.slice(1));
+  sectie(m,"Variatie", zinnen(i.sturen));
+  sectie(m,"Motorisch accent", (top.blok&&top.blok.accent) || i.motor);
+
+  const a=el("div","acties");
+  const inSel=state.sel.includes(i.slug);
+  const s=el("button", inSel?"aan":null, inSel?"Bewaard":"Bewaren");
+  s.onclick=()=>{
+    if(state.sel.includes(i.slug)) state.sel=state.sel.filter(x=>x!==i.slug);
+    else { state.sel.push(i.slug); toast("In je selectie"); }
+    bewaarSel(); render();
+  };
+  a.appendChild(s); m.appendChild(a);
+
+  const leg=el("div","legenda");
+  for(const [kleur,tekst] of [["#fefefe","ploeg met bal"],["#11192c","tegenstander"],
+      ["#e1b240","joker, keeper of wachtende speler"]]){
+    const sp=el("span"); const bol=el("i","bol"); bol.style.background=kleur;
+    bol.style.boxShadow="0 0 0 1.5px var(--ink-muted)"; sp.appendChild(bol);
+    sp.appendChild(document.createTextNode(tekst)); leg.appendChild(sp);
+  }
+  const tri=el("span"); tri.appendChild(el("i","driehoek"));
+  tri.appendChild(document.createTextNode("pion of poortje")); leg.appendChild(tri);
+  for(const [t2,hoe] of [["pass","gouden pijl"],["looplijn","witte stippellijn"]]){
+    leg.appendChild(el("span",null,t2+": "+hoe));
+  }
+  m.appendChild(leg);
+
+  const gebruikt=(i.gebruikt||[]).map(id=>state.trainings.find(t=>t.id===id))
+    .filter(t=>t&&t.team===state.team);
+  if(gebruikt.length){
+    const s2=el("div","vvo-section"); s2.appendChild(el("p","vvo-eyebrow","Gebruikt in"));
+    m.appendChild(s2);
+    const op=gebruikt.sort((x,y)=>(x.week-y.week)||(x.nummer<y.nummer?-1:1));
+    const st=el("div","vvo-steps");
+    for(const t of op.slice(0,8)) st.appendChild(trainingRij(t));
+    m.appendChild(st);
+    if(op.length>8) m.appendChild(el("p","vvo-footnote","En nog "+(op.length-8)+" trainingen."));
+  }
+}
+
+function render(){
+  teamsBouw(); navBouw();
+  const m=document.getElementById("main"); m.textContent="";
+  if(state.fout){ m.appendChild(el("p","leeg",state.fout)); return; }
+  if(!state.geladen){
+    m.appendChild(el("p","leeg", state.traag
+      ? "De trainingen zijn nog niet te bereiken. Probeer het straks opnieuw." : "Laden..."));
+    return;
+  }
+  const top=state.stack[state.stack.length-1];
+  if(top&&top.v==="training") return vTraining(m,top.id);
+  if(top&&top.v==="item") return vItem(m,top);
+  if(state.tab==="trainingen") return vTrainingen(m);
+  if(state.tab==="oefeningen") return vOefeningen(m);
+  if(state.tab==="selectie") return vSelectie(m);
+  return vWeek(m);
+}
+
+laadSel(); laadTeam();
+const h=location.hash.slice(1);
+if(TABS.some(t=>t[0]===h)) state.tab=h;
+window.addEventListener("hashchange",()=>{
+  const n=location.hash.slice(1);
+  if(TABS.some(t=>t[0]===n)&&n!==state.tab){ state.tab=n; state.stack=[]; render(); }
+});
+render();
+const traagTimer=setTimeout(()=>{ if(!state.geladen){ state.traag=true; render(); } },10000);
+
+(async()=>{
+  try{
+    const r = await fetch("data.json", {cache:"no-cache"});
+    if(!r.ok) throw new Error("http " + r.status);
+    const d = await r.json();
+    state.trainings = Object.entries(d.trainings).map(([id,x]) => Object.assign({id}, x));
+    const items = {};
+    for(const [slug,x] of Object.entries(d.items)) items[slug] = Object.assign({slug}, x);
+    state.items = items;
+    state.geladen = true; state.traag = false; clearTimeout(traagTimer); render();
+  }catch(e){
+    clearTimeout(traagTimer);
+    state.fout = "De trainingen konden niet worden geladen. Open de app \u00e9\u00e9n keer met internet, daarna werkt hij ook zonder.";
+    render();
+  }
+})();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+
+</body>
+</html>
